@@ -5,24 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nithin Yadav | Professional Portfolio</title>
     <style>
-        /* Professional Corporate Dark Theme */
+        /* Professional Corporate Dark Theme with Cyber Green Gradient */
         :root {
-            --primary-bg: #0f172a;
-            --secondary-bg: #1e293b;
-            --accent-color: #3b82f6;
-            --accent-hover: #2563eb;
+            /* NEW: Deep Cyber Green to Midnight Gradient */
+            --bg-gradient: linear-gradient(135deg, #064e3b 0%, #022c22 50%, #020617 100%);
+            --primary-bg: #020617;
+            --secondary-bg: rgba(6, 78, 59, 0.4); /* Translucent dark green for glass depth */
+            --accent-color: #10b981; /* Vibrant Cyber Mint/Green */
+            --accent-hover: #059669; /* Darker Green for hover effects */
             --text-main: #f8fafc;
-            --text-secondary: #94a3b8;
-            --border-color: #334155;
+            --text-secondary: #cbd5e1;
+            --border-color: rgba(16, 185, 129, 0.3);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
         
-        body { background-color: var(--primary-bg); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        body { 
+            background: var(--bg-gradient); 
+            background-attachment: fixed; /* Keeps gradient still while scrolling */
+            color: var(--text-main); 
+            line-height: 1.6; 
+            overflow-x: hidden; 
+        }
+        
         a { text-decoration: none; color: inherit; transition: color 0.3s ease; }
         
         /* Navigation */
-        header { position: fixed; top: 0; width: 100%; background-color: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-color); z-index: 1000; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        header { position: fixed; top: 0; width: 100%; background-color: rgba(2, 6, 23, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); z-index: 1000; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
         
         /* Fixed Logo Color - entirely white */
         .logo { font-size: 1.5rem; font-weight: 700; color: var(--text-main); letter-spacing: 1px; }
@@ -45,33 +54,45 @@
         /* Buttons */
         .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
         .btn { display: inline-block; padding: 0.8rem 2rem; font-size: 1rem; font-weight: 600; border-radius: 4px; transition: all 0.3s ease; text-align: center; }
-        .btn-primary { background-color: var(--accent-color); color: #ffffff; border: 1px solid var(--accent-color); }
-        .btn-primary:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); transform: translateY(-2px); }
+        .btn-primary { background-color: var(--accent-color); color: #020617; border: 1px solid var(--accent-color); }
+        .btn-primary:hover { background-color: var(--accent-hover); color: #ffffff; border-color: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
         .btn-outline { background-color: transparent; color: var(--accent-color); border: 1px solid var(--accent-color); }
-        .btn-outline:hover { background-color: rgba(59, 130, 246, 0.1); transform: translateY(-2px); }
+        .btn-outline:hover { background-color: rgba(16, 185, 129, 0.1); transform: translateY(-2px); }
 
         /* About Section */
         .about-content { display: grid; grid-template-columns: 1fr; gap: 2rem; font-size: 1.1rem; color: var(--text-secondary); }
         .about-text p { margin-bottom: 1rem; }
 
-        /* Skills Section - Categorized */
+        /* Skills & Projects Cards - Frosted Glass Effect */
         .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
-        .skill-category { background-color: var(--secondary-bg); padding: 2rem; border-radius: 8px; border: 1px solid var(--border-color); }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        
+        .skill-category, .project-card { 
+            background-color: var(--secondary-bg); 
+            backdrop-filter: blur(12px); 
+            padding: 2rem; 
+            border-radius: 8px; 
+            border: 1px solid var(--border-color); 
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover { 
+            transform: translateY(-5px); 
+            border-color: var(--accent-color); 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+        
         .skill-category h3 { font-size: 1.25rem; margin-bottom: 1.5rem; color: var(--text-main); font-weight: 600; }
         .skill-list { list-style: none; }
         .skill-list li { margin-bottom: 0.75rem; color: var(--text-secondary); display: flex; align-items: center; }
         .skill-list li::before { content: '▹'; color: var(--accent-color); margin-right: 10px; font-weight: bold; }
 
-        /* Projects Section */
-        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
-        .project-card { background-color: var(--secondary-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 2rem; transition: transform 0.3s ease; }
-        .project-card:hover { transform: translateY(-5px); border-color: var(--accent-color); }
         .project-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-main); }
         .project-desc { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem; }
 
         /* Experience & Education Timelines */
         .timeline-item { border-left: 2px solid var(--border-color); padding-left: 2rem; position: relative; margin-bottom: 2.5rem; }
-        .timeline-item::before { content: ''; position: absolute; left: -9px; top: 0; width: 16px; height: 16px; border-radius: 50%; background-color: var(--primary-bg); border: 2px solid var(--accent-color); }
+        .timeline-item::before { content: ''; position: absolute; left: -9px; top: 0; width: 16px; height: 16px; border-radius: 50%; background-color: #064e3b; border: 2px solid var(--accent-color); }
         .timeline-title { font-size: 1.25rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.25rem; }
         .timeline-subtitle { font-size: 1rem; color: var(--accent-color); margin-bottom: 0.75rem; font-weight: 500; }
         .timeline-details { color: var(--text-secondary); font-size: 0.95rem; }
